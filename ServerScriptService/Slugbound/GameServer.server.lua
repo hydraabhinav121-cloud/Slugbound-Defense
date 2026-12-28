@@ -186,7 +186,7 @@ local function handleTrade(sender,targetUserId,unitName,amount)
 	if not target or target==sender or not a or not b or not Units[unitName] or amount<1 then return false,"Invalid trade request." end
 	if rarityIndex(Units[unitName].Rarity)<rarityIndex("Epic") then return false,"Only Epic and higher units can be traded." end
 	if (a.Units[unitName] or 0)<amount then return false,"You do not have enough copies." end
-\tif table.find(a.Equipped,unitName) then return false,"Unequip this unit before trading it." end
+	if table.find(a.Equipped,unitName) then return false,"Unequip this unit before trading it." end
 	local key=target.UserId
 	pendingTrades[key]={from=sender.UserId,unit=unitName,amount=amount,expires=os.clock()+45}
 	notify(target,sender.Name.." offers "..amount.." "..unitName..". Use the trade accept button in the UI.")
@@ -230,14 +230,14 @@ Request.OnServerInvoke=function(player,action,args)
 			else table.insert(d.Equipped,name); ok=true; msg=name.." equipped." end
 		end
 	elseif action=="Place" then ok,msg=placeTower(player,args.unit,args.pad)
-\telseif action=="PlaceAuto" then
-\t\tlocal chosen=nil
-\t\tfor i=1,#padPositions do
-\t\t\tlocal occupied=false
-\t\t\tfor _,tower in ipairs(towers:GetChildren()) do if tower:GetAttribute("PadIndex")==i then occupied=true end end
-\t\t\tif not occupied then chosen=i; break end
-\t\tend
-\t\tif chosen then ok,msg=placeTower(player,args.unit,chosen) else msg="All placement pads are occupied." end
+	elseif action=="PlaceAuto" then
+		local chosen=nil
+		for i=1,#padPositions do
+			local occupied=false
+			for _,tower in ipairs(towers:GetChildren()) do if tower:GetAttribute("PadIndex")==i then occupied=true end end
+			if not occupied then chosen=i; break end
+		end
+		if chosen then ok,msg=placeTower(player,args.unit,chosen) else msg="All placement pads are occupied." end
 	elseif action=="UpgradeTower" then ok,msg=upgradeTower(player,args.pad)
 	elseif action=="Merge" then ok,msg=mergeUnit(player,args.unit)
 	elseif action=="Evolve" then ok,msg=evolveUnit(player,args.unit,args.target)
