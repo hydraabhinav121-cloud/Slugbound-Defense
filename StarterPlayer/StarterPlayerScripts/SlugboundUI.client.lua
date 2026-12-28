@@ -94,9 +94,9 @@ stateEvent.OnClientEvent:Connect(function(newState)
 end)
 notice.OnClientEvent:Connect(function(msg) message.Text=tostring(msg) end)
 tradeTarget.FocusLost:Connect(function(enterPressed)
-\tif enterPressed and tradeTarget.Text~="" then
-\t\tcall("TradeOffer",{targetUserId=tradeTarget.Text,unit=selectedUnit,amount=1})
-\t\ttradeTarget.Text=""
-\tend
+	if enterPressed and tradeTarget.Text~="" then
+		call("TradeOffer",{targetUserId=tradeTarget.Text,unit=selectedUnit,amount=1})
+		tradeTarget.Text=""
+	end
 end)
 call("GetState",{})
