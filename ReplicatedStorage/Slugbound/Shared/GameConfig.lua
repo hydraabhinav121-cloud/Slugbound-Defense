@@ -31,6 +31,7 @@ Config.Evolution = {
 	Awakened = {level=25, coins=5000, crystals=10},
 	Ascended = {level=50, coins=15000, crystals=30},
 }
--- Copies consumed at each merge stage: 3 + 3 + 4 + 5 = 15 total copies.\nConfig.MergeCost = {[0]=3,[1]=3,[2]=4,[3]=5}
+-- Copies consumed at each merge stage: 3 + 3 + 4 + 5 = 15 total copies.
+Config.MergeCost = {[0]=3,[1]=3,[2]=4,[3]=5}
 
 return Config
