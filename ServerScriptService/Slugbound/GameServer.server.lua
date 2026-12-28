@@ -229,6 +229,14 @@ Request.OnServerInvoke=function(player,action,args)
 			else table.insert(d.Equipped,name); ok=true; msg=name.." equipped." end
 		end
 	elseif action=="Place" then ok,msg=placeTower(player,args.unit,args.pad)
+\telseif action=="PlaceAuto" then
+\t\tlocal chosen=nil
+\t\tfor i=1,#padPositions do
+\t\t\tlocal occupied=false
+\t\t\tfor _,tower in ipairs(towers:GetChildren()) do if tower:GetAttribute("PadIndex")==i then occupied=true end end
+\t\t\tif not occupied then chosen=i; break end
+\t\tend
+\t\tif chosen then ok,msg=placeTower(player,args.unit,chosen) else msg="All placement pads are occupied." end
 	elseif action=="UpgradeTower" then ok,msg=upgradeTower(player,args.pad)
 	elseif action=="Merge" then ok,msg=mergeUnit(player,args.unit)
 	elseif action=="Evolve" then ok,msg=evolveUnit(player,args.unit,args.target)
