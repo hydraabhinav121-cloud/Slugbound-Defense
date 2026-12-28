@@ -22,10 +22,13 @@ title.Font=Enum.Font.GothamBold; title.TextScaled=true; title.Parent=panel
 local stats=Instance.new("TextLabel"); stats.Size=UDim2.new(1,-16,0,28); stats.Position=UDim2.fromOffset(8,40)
 stats.BackgroundTransparency=1; stats.TextColor3=Color3.fromRGB(220,230,245)
 stats.Font=Enum.Font.Gotham; stats.TextScaled=true; stats.Parent=panel
-local message=Instance.new("TextLabel"); message.Size=UDim2.new(1,-16,0,28); message.Position=UDim2.fromOffset(8,70)
+local tradeTarget=Instance.new("TextBox"); tradeTarget.Size=UDim2.new(1,-16,0,24); tradeTarget.Position=UDim2.fromOffset(8,70)
+tradeTarget.PlaceholderText="Trade: enter another player UserId, then press Enter"; tradeTarget.Text=""; tradeTarget.ClearTextOnFocus=false
+tradeTarget.BackgroundColor3=Color3.fromRGB(42,50,66); tradeTarget.TextColor3=Color3.new(1,1,1); tradeTarget.Font=Enum.Font.Gotham; tradeTarget.TextScaled=true; tradeTarget.Parent=panel
+local message=Instance.new("TextLabel"); message.Size=UDim2.new(1,-16,0,24); message.Position=UDim2.fromOffset(8,97)
 message.BackgroundTransparency=1; message.TextColor3=Color3.fromRGB(255,220,120)
 message.Font=Enum.Font.Gotham; message.TextScaled=true; message.Text="Choose a unit below."; message.Parent=panel
-local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-16,1,-218); scroll.Position=UDim2.fromOffset(8,104)
+local scroll=Instance.new("ScrollingFrame"); scroll.Size=UDim2.new(1,-16,1,-245); scroll.Position=UDim2.fromOffset(8,128)
 scroll.BackgroundColor3=Color3.fromRGB(29,35,48); scroll.BorderSizePixel=0; scroll.ScrollBarThickness=5
 scroll.CanvasSize=UDim2.new(0,0,0,0); scroll.AutomaticCanvasSize=Enum.AutomaticSize.Y; scroll.Parent=panel
 local list=Instance.new("UIListLayout"); list.Padding=UDim.new(0,5); list.SortOrder=Enum.SortOrder.LayoutOrder; list.Parent=scroll
@@ -90,4 +93,10 @@ stateEvent.OnClientEvent:Connect(function(newState)
 	refreshUnits(); refreshControls()
 end)
 notice.OnClientEvent:Connect(function(msg) message.Text=tostring(msg) end)
+tradeTarget.FocusLost:Connect(function(enterPressed)
+\tif enterPressed and tradeTarget.Text~="" then
+\t\tcall("TradeOffer",{targetUserId=tradeTarget.Text,unit=selectedUnit,amount=1})
+\t\ttradeTarget.Text=""
+\tend
+end)
 call("GetState",{})
