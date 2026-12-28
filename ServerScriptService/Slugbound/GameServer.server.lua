@@ -159,7 +159,7 @@ local function mergeUnit(player,name)
 	local count=d.Units[name] or 0
 	local currentStage=d["Merge_"..name] or 0
 	if currentStage>=4 then return false,"Already fully merged." end
-	local required=({[0]=3,[1]=6,[2]=10,[3]=15})[currentStage]
+	local required=Config.MergeCost[currentStage]
 	if count<required then return false,"Need "..required.." total copies for the next merge." end
 	d.Units[name]=count-required+1
 	d["Merge_"..name]=currentStage+1
@@ -186,6 +186,7 @@ local function handleTrade(sender,targetUserId,unitName,amount)
 	if not target or target==sender or not a or not b or not Units[unitName] or amount<1 then return false,"Invalid trade request." end
 	if rarityIndex(Units[unitName].Rarity)<rarityIndex("Epic") then return false,"Only Epic and higher units can be traded." end
 	if (a.Units[unitName] or 0)<amount then return false,"You do not have enough copies." end
+\tif table.find(a.Equipped,unitName) then return false,"Unequip this unit before trading it." end
 	local key=target.UserId
 	pendingTrades[key]={from=sender.UserId,unit=unitName,amount=amount,expires=os.clock()+45}
 	notify(target,sender.Name.." offers "..amount.." "..unitName..". Use the trade accept button in the UI.")
