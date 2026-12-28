@@ -65,10 +65,10 @@ game:BindToClose(function()
 end)
 
 task.spawn(function()
-\twhile true do
-\t\ttask.wait(60)
-\t\tfor _,player in ipairs(Players:GetPlayers()) do DataService.Save(player) end
-\tend
+	while true do
+		task.wait(60)
+		for _,player in ipairs(Players:GetPlayers()) do DataService.Save(player) end
+	end
 end)
 
 return DataService
