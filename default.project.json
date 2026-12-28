@@ -1,0 +1,30 @@
+{
+  "name": "SlugboundDefense",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Slugbound": {
+        "$className": "Folder",
+        "Shared": {
+          "$path": "ReplicatedStorage/Slugbound/Shared"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Slugbound": {
+        "$path": "ServerScriptService/Slugbound"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "SlugboundUI": {
+          "$path": "StarterPlayer/StarterPlayerScripts/SlugboundUI.client.lua"
+        }
+      }
+    }
+  }
+}
